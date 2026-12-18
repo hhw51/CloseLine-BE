@@ -1,0 +1,26 @@
+closeline/
+├── Cargo.toml
+├── Cargo.lock
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── migrations/
+│   └── 0001_init.sql
+├── src/
+│   ├── main.rs            # Env loading, tracing, DB pool, router wiring, CORS, server start
+│   ├── config.rs          # Typed AppConfig + AppState
+│   ├── error.rs           # AppError -> HTTP/JSON status mapping (replaces ad-hoc tuples)
+│   ├── models.rs          # Serde + SQLx DTOs (Session, Turn, Rebuttal, Scorecard)
+│   ├── routes/
+│   │   ├── mod.rs         # Route registration & health check
+│   │   ├── sessions.rs    # POST /sessions, GET /sessions, POST /sessions/{id}/end
+│   │   └── playbooks.rs   # GET/POST /playbooks
+│   ├── ws/
+│   │   ├── mod.rs         # WebSocket upgrade + close handshake echo
+│   │   └── handler.rs     # Turn persistence & live rebuttal dispatch
+│   └── services/
+│       ├── mod.rs
+│       ├── llm.rs         # Groq/Gemini JSON client + fallback heuristics
+│       ├── grader.rs      # Post-call rubric & weakness prompt builder
+│       └── whatsapp.rs    # Optional webhook sender to your Windows laptop process
+└── web/                   # Next.js App Router frontend (npm)

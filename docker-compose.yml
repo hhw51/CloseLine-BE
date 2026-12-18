@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: closeline-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-closeline}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-closeline_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-closeline}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER:-closeline} -d ${POSTGRES_DB:-closeline}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: closeline-api
+    environment:
+      HOST: 0.0.0.0:8080
+      DATABASE_URL: postgres://${POSTGRES_USER:-closeline}:${POSTGRES_PASSWORD:-closeline_dev_pass}@db:5432/${POSTGRES_DB:-closeline}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_URL: ${LLM_API_URL:-https://api.groq.com/openai/v1/chat/completions}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+      WHATSAPP_WEBHOOK_URL: ${WHATSAPP_WEBHOOK_URL:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

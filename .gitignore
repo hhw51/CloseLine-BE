@@ -1,0 +1,72 @@
+# =========================
+# Rust / Cargo
+# =========================
+target/
+**/*.rs.bk
+*.pdb
+rustc-ice-*.txt
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# =========================
+# API Keys / Secrets
+# =========================
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+service-account.json
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+npm-debug.log*
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.temp
+*.bak
+*.cache
+.cache/
+
+# =========================
+# Test / Coverage
+# =========================
+coverage/
+*.profraw
+*.profdata
+
+# =========================
+# Node.js (if used)
+# =========================
+node_modules/
+dist/
+.npm/
